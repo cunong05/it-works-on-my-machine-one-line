@@ -27,7 +27,12 @@ def main() -> None:
         raise ValueError("entry must be a single line")
     if not entry.strip():
         raise ValueError("entry must not be only whitespace")
-    (out_dir / "entry.txt").write_text(entry, encoding="utf-8")
+    target = out_dir / "entry.txt"
+    target.write_text(entry, encoding="utf-8")
+    # Read-back check: what landed on disk must be exactly the entry.
+    written = target.read_text(encoding="utf-8")
+    if written != entry:
+        raise ValueError("entry.txt on disk does not match the entry")
 
 
 if __name__ == "__main__":
